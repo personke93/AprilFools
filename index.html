@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Got Ya!</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #111;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+
+    #text {
+      position: absolute;
+      font-size: 2rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="text">Got ya! April Fools! - TLR</div>
+
+  <script>
+    const text = document.getElementById('text');
+
+    let x = 100;
+    let y = 100;
+    let dx = 2;
+    let dy = 2;
+
+    function animate() {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const rect = text.getBoundingClientRect();
+
+      if (x + rect.width >= width || x <= 0) dx *= -1;
+      if (y + rect.height >= height || y <= 0) dy *= -1;
+
+      x += dx;
+      y += dy;
+
+      text.style.left = x + 'px';
+      text.style.top = y + 'px';
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
